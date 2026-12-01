@@ -303,11 +303,12 @@
             Clear Form
           </button>
           <button
+            id="btn-submit-inquiry"
             type="submit"
-            class="px-6 py-2.5 text-sm font-semibold text-white bg-[#D95D24] hover:bg-[#BF4D19] active:bg-[#9A3412] rounded-lg shadow-sm transition flex items-center justify-center gap-2"
+            class="px-6 py-2.5 text-sm font-semibold text-white bg-[#D95D24] hover:bg-[#BF4D19] active:bg-[#9A3412] disabled:opacity-60 rounded-lg shadow-sm transition flex items-center justify-center gap-2"
           >
             <i data-lucide="send" class="w-4 h-4"></i>
-            <span>Submit Inquiry</span>
+            <span id="submit-btn-label">Submit Inquiry</span>
           </button>
         </div>
       </form>
@@ -321,6 +322,15 @@
           <p class="text-sm font-semibold">Inquiry received by KCG Consulting</p>
           <p class="text-xs text-stone-300">Your profile has been logged and we'll follow up shortly.</p>
         </div>
+      </div>
+    </div>
+
+    <!-- Submission Error Banner -->
+    <div id="client-error-banner" class="hidden mt-4 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 flex items-center gap-3 shadow-sm">
+      <i data-lucide="alert-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>
+      <div>
+        <p class="text-sm font-semibold">Could not send notification</p>
+        <p id="client-error-text" class="text-xs text-rose-700">Please check your connection and try again.</p>
       </div>
     </div>
   </main>
@@ -337,8 +347,13 @@
       const customWorkWrapper = document.getElementById('custom-work-wrapper');
       const inputCustomWork = document.getElementById('input-custom-work');
       const inputNotes = document.getElementById('input-notes');
+      const WEB3FORMS_ACCESS_KEY = '4993c78a-49a4-4805-b093-4295218be7e1';
       const btnResetForm = document.getElementById('btn-reset-form');
+      const btnSubmitInquiry = document.getElementById('btn-submit-inquiry');
+      const submitBtnLabel = document.getElementById('submit-btn-label');
       const clientSubmittedBanner = document.getElementById('client-submitted-banner');
+      const clientErrorBanner = document.getElementById('client-error-banner');
+      const clientErrorText = document.getElementById('client-error-text');
 
       const errorName = document.getElementById('error-name');
       const errorEmail = document.getElementById('error-email');
@@ -375,9 +390,11 @@
 
       btnResetForm.addEventListener('click', resetForm);
 
-      leadForm.addEventListener('submit', (e) => {
+      leadForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         clearErrors();
+        clientSubmittedBanner.classList.add('hidden');
+        clientErrorBanner.classList.add('hidden');
         let valid = true;
 
         const nameVal = inputName.value.trim();
@@ -449,9 +466,44 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
         } catch (err) {}
 
-        resetForm();
-        clientSubmittedBanner.classList.remove('hidden');
-        refreshIcons();
+        btnSubmitInquiry.disabled = true;
+        submitBtnLabel.textContent = 'Sending...';
+
+        try {
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_ACCESS_KEY,
+              subject: `New KCG Inquiry: ${nameVal} (${workTypeVal} — ${workScaleVal})`,
+              from_name: 'KCG Consulting Inquiry Form',
+              name: nameVal,
+              email: emailVal,
+              phone: phoneVal,
+              work_type: workTypeVal,
+              scale_tier: workScaleVal,
+              project_details: notesVal || 'None provided'
+            })
+          });
+          const result = await res.json();
+          if (res.ok && result.success) {
+            resetForm();
+            clientSubmittedBanner.classList.remove('hidden');
+          } else {
+            clientErrorText.textContent = result.message || 'Submission could not be delivered. Please try again.';
+            clientErrorBanner.classList.remove('hidden');
+          }
+        } catch (err) {
+          clientErrorText.textContent = 'Network error while sending inquiry. Please try again.';
+          clientErrorBanner.classList.remove('hidden');
+        } finally {
+          btnSubmitInquiry.disabled = false;
+          submitBtnLabel.textContent = 'Submit Inquiry';
+          refreshIcons();
+        }
       });
 
       refreshIcons();
