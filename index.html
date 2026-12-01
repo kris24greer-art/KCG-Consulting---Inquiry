@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KCG Consulting — Inquiry Form</title>
+  <meta name="theme-color" content="#263A29" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KCG Inquiry" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23263A29'/%3E%3Cpath d='M12 48h40M16 48l12-22 7 12 7-14 10 24' fill='none' stroke='%23D95D24' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pnw-forest: #263A29;
+      --pnw-olive: #3B523E;
+      --pnw-orange: #D95D24;
+      --pnw-stone: #F5F4EF;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--pnw-stone);
+    }
+    .pnw-header-bg {
+      background: linear-gradient(135deg, #1E2E21 0%, #2D4531 65%, #3A543E 100%);
+    }
+    .tier-radio:checked + label {
+      border-color: #D95D24;
+      background-color: #FFF7F2;
+      box-shadow: 0 0 0 1px #D95D24;
+      transform: translateY(-1px);
+    }
+    .tier-radio:checked + label .tier-title {
+      color: #9A3412;
+    }
+    .tier-radio:checked + label .tier-badge {
+      background-color: #D95D24;
+      color: #FFFFFF;
+    }
+    .tier-radio:focus-visible + label {
+      outline: 2px solid #D95D24;
+      outline-offset: 2px;
+    }
+    /* Mountain Intro Splash Animation (~1.5s) */
+    @keyframes mountainDraw {
+      0% { stroke-dashoffset: 320; opacity: 0.2; }
+      65% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes fadeUpIn {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes splashFadeOut {
+      0% { opacity: 1; visibility: visible; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+    .splash-mountain-line {
+      stroke-dasharray: 320;
+      stroke-dashoffset: 320;
+      animation: mountainDraw 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .splash-text {
+      opacity: 0;
+      animation: fadeUpIn 0.7s ease-out 0.55s forwards;
+    }
+    .splash-overlay {
+      animation: splashFadeOut 0.5s ease-in-out 2.0s forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .splash-overlay { display: none !important; }
+    }
+  </style>
+<link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+</head>
+<body class="text-stone-900 min-h-screen antialiased flex flex-col">
+  <!-- 2.5s Mountain Intro Splash Screen -->
+  <div
+    id="intro-splash"
+    class="splash-overlay fixed inset-0 z-50 bg-[#1E2E21] flex flex-col items-center justify-center px-6 text-center pointer-events-none"
+    aria-hidden="true"
+  >
+    <svg class="w-32 h-24 mb-4" viewBox="0 0 160 100" fill="none">
+      <path d="M10 84 L52 28 L76 60 L102 20 L150 84 Z" fill="#2D4531" opacity="0.65" />
+      <path class="splash-mountain-line" d="M10 84 H150 M18 84 L52 28 L76 60 L102 20 L142 84" stroke="#D95D24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="122" cy="24" r="6" fill="#FDBA74" opacity="0.85" />
+    </svg>
+    <div class="splash-text">
+      <p class="text-xl font-bold tracking-tight text-white">KCG Consulting</p>
+      <p class="text-xs uppercase tracking-widest text-[#FDBA74] mt-1">Southern Oregon</p>
+    </div>
+  </div>
+
+  <!-- Minimal Client Header -->
+  <header class="pnw-header-bg text-white border-b border-[#1A281C] shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-[#D95D24] text-white flex items-center justify-center shrink-0 shadow-sm border border-white/15">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 19h18" />
+          <path d="M5 19l5-9 3 5 3-6 5 10" />
+          <path d="M12 4v2" />
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <h1 class="text-base sm:text-lg font-semibold tracking-tight text-white truncate">
+          KCG Consulting — Inquiry Form
+        </h1>
+        <p class="text-xs text-stone-300">Southern Oregon</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Form -->
+  <main class="max-w-2xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1">
+    <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden">
+      <div class="px-6 py-5 border-b border-stone-200 bg-[#F9F8F4]">
+        <h2 class="text-xl font-semibold text-stone-900">KCG Consulting — Inquiry Form</h2>
+        <p class="text-sm text-stone-600 mt-1">
+          Share your contact details, the work you need completed, and the rough scope of your project.
+        </p>
+      </div>
+
+      <form id="lead-form" novalidate class="p-6 space-y-5">
+        <!-- Name or Business Name -->
+        <div>
+          <label for="input-name" class="block text-sm font-medium text-stone-700 mb-1.5">
+            Name or Business Name <span class="text-[#D95D24]">*</span>
+          </label>
+          <div class="relative">
+            <i data-lucide="user" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="input-name"
+              name="name"
+              type="text"
+              required
+              autocomplete="name"
+              placeholder="Alex Morgan or Valley Builders LLC"
+              class="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg border border-stone-300 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#D95D24] focus:border-[#D95D24] transition"
+            />
+          </div>
+          <p id="error-name" class="mt-1 text-xs text-rose-600 hidden">Please enter your name or business name.</p>
+        </div>
+
+        <!-- Contact Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="input-email" class="block text-sm font-medium text-stone-700 mb-1.5">
+              Email Address <span class="text-[#D95D24]">*</span>
+            </label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                id="input-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="you@example.com"
+                class="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg border border-stone-300 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#D95D24] focus:border-[#D95D24] transition"
+              />
+            </div>
+            <p id="error-email" class="mt-1 text-xs text-rose-600 hidden">Please enter a valid email address.</p>
+          </div>
+
+          <div>
+            <label for="input-phone" class="block text-sm font-medium text-stone-700 mb-1.5">
+              Phone Number <span class="text-[#D95D24]">*</span>
+            </label>
+            <div class="relative">
+              <i data-lucide="phone" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                id="input-phone"
+                name="phone"
+                type="tel"
+                required
+                autocomplete="tel"
+                placeholder="(541) 555-0123"
+                class="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg border border-stone-300 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#D95D24] focus:border-[#D95D24] transition"
+              />
+            </div>
+            <p id="error-phone" class="mt-1 text-xs text-rose-600 hidden">Please enter a valid phone number (at least 7 digits).</p>
+          </div>
+        </div>
+
+        <!-- Type of Work -->
+        <div>
+          <label for="input-work-type" class="block text-sm font-medium text-stone-700 mb-1.5">
+            Type of Work Requesting <span class="text-[#D95D24]">*</span>
+          </label>
+          <div class="relative">
+            <i data-lucide="wrench" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <select
+              id="input-work-type"
+              name="workType"
+              required
+              class="w-full pl-9 pr-8 py-2.5 text-sm rounded-lg border border-stone-300 bg-white text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#D95D24] focus:border-[#D95D24] transition appearance-none"
+            >
+              <option value="" disabled selected>Select work category...</option>
+              <option value="Electrical Work">Electrical Work</option>
+              <option value="Plumbing">Plumbing</option>
+              <option value="HVAC">HVAC</option>
+              <option value="Bathroom / Kitchen Remodel">Bathroom / Kitchen Remodel</option>
+              <option value="Other">Other (describe below)</option>
+            </select>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-stone-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+          <p id="error-work-type" class="mt-1 text-xs text-rose-600 hidden">Please select the type of work requested.</p>
+
+          <div id="custom-work-wrapper" class="mt-3 hidden">
+            <label for="input-custom-work" class="block text-xs font-medium text-stone-700 mb-1">
+              Describe the Work Needed <span class="text-[#D95D24]">*</span>
+            </label>
+            <input
+              id="input-custom-work"
+              type="text"
+              placeholder="e.g., Framing, deck repair, concrete slab, drywall..."
+              class="w-full px-3 py-2 text-sm rounded-lg border border-stone-300 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#D95D24] focus:border-[#D95D24] transition"
+            />
+            <p id="error-custom-work" class="mt-1 text-xs text-rose-600 hidden">Please describe the work needed.</p>
+          </div>
+        </div>
+
+        <!-- Scale of Work (Tier 1 - 3) -->
+        <div>
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <span class="block text-sm font-medium text-stone-700">
+              Scale of Work (Tier System) <span class="text-[#D95D24]">*</span>
+            </span>
+            <span class="text-xs text-stone-500">Select by job size &amp; duration</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <input id="scale-tier-1" class="sr-only tier-radio" type="radio" name="workScale" value="Tier 1" />
+              <label for="scale-tier-1" class="h-full flex flex-col justify-between p-3.5 rounded-xl border border-stone-200 bg-white hover:border-[#3B523E] cursor-pointer transition text-left">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="tier-title text-sm font-semibold text-stone-900">Tier 1</span>
+                    <span class="tier-badge px-2 py-0.5 text-[11px] font-semibold rounded-full bg-stone-100 text-stone-700">Small</span>
+                  </div>
+                  <p class="text-xs font-medium text-stone-700 mt-1.5">Single Task / Quick Fix</p>
+                  <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">1 room or fixture, diagnostic, or minor repair (up to 1 day).</p>
+                </div>
+              </label>
+            </div>
+
+            <div>
+              <input id="scale-tier-2" class="sr-only tier-radio" type="radio" name="workScale" value="Tier 2" />
+              <label for="scale-tier-2" class="h-full flex flex-col justify-between p-3.5 rounded-xl border border-stone-200 bg-white hover:border-[#3B523E] cursor-pointer transition text-left">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="tier-title text-sm font-semibold text-stone-900">Tier 2</span>
+                    <span class="tier-badge px-2 py-0.5 text-[11px] font-semibold rounded-full bg-stone-100 text-stone-700">Medium</span>
+                  </div>
+                  <p class="text-xs font-medium text-stone-700 mt-1.5">System Upgrade / Multi-Day</p>
+                  <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">Equipment swap, multi-fixture work, or single-zone job (2–5 days).</p>
+                </div>
+              </label>
+            </div>
+
+            <div>
+              <input id="scale-tier-3" class="sr-only tier-radio" type="radio" name="workScale" value="Tier 3" />
+              <label for="scale-tier-3" class="h-full flex flex-col justify-between p-3.5 rounded-xl border border-stone-200 bg-white hover:border-[#3B523E] cursor-pointer transition text-left">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="tier-title text-sm font-semibold text-stone-900">Tier 3</span>
+                    <span class="tier-badge px-2 py-0.5 text-[11px] font-semibold rounded-full bg-stone-100 text-stone-700">Large</span>
+                  </div>
+                  <p class="text-xs font-medium text-stone-700 mt-1.5">Full Remodel / Major Build</p>
+                  <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">Multi-trade coordination, full room remodel, or major overhaul (1+ wk).</p>
+                </div>
+              </label>
+            </div>
+          </div>
+          <p id="error-work-scale" class="mt-1.5 text-xs text-rose-600 hidden">Please choose a project tier.</p>
+        </div>
+
+        <!-- Project Details -->
+        <div>
+          <label for="input-notes" class="block text-sm font-medium text-stone-700 mb-1.5">
+            Project Details <span class="text-xs font-normal text-stone-400">(Location, timeline &amp; scope)</span>
+          </label>
+          <textarea
+            id="input-notes"
+            name="notes"
+            rows="3"
+            placeholder="City/area in Southern Oregon, target timeline, and any helpful details about the job..."
+            class="w-full px-3 py-2 text-sm rounded-lg border border-stone-300 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#D95D24] focus:border-[#D95D24] transition resize-y"
+          ></textarea>
+        </div>
+
+        <!-- Actions -->
+        <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button
+            id="btn-reset-form"
+            type="button"
+            class="px-4 py-2.5 text-sm font-medium text-stone-600 bg-stone-100 hover:bg-stone-200 rounded-lg transition"
+          >
+            Clear Form
+          </button>
+          <button
+            type="submit"
+            class="px-6 py-2.5 text-sm font-semibold text-white bg-[#D95D24] hover:bg-[#BF4D19] active:bg-[#9A3412] rounded-lg shadow-sm transition flex items-center justify-center gap-2"
+          >
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Submit Inquiry</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Confirmation Banner -->
+    <div id="client-submitted-banner" class="hidden mt-4 p-4 rounded-xl bg-[#263A29] text-white flex items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-3">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-[#FDBA74] shrink-0"></i>
+        <div>
+          <p class="text-sm font-semibold">Inquiry received by KCG Consulting</p>
+          <p class="text-xs text-stone-300">Your profile has been logged and we'll follow up shortly.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'kcg_consulting_trade_leads_v2';
+
+      const leadForm = document.getElementById('lead-form');
+      const inputName = document.getElementById('input-name');
+      const inputEmail = document.getElementById('input-email');
+      const inputPhone = document.getElementById('input-phone');
+      const inputWorkType = document.getElementById('input-work-type');
+      const customWorkWrapper = document.getElementById('custom-work-wrapper');
+      const inputCustomWork = document.getElementById('input-custom-work');
+      const inputNotes = document.getElementById('input-notes');
+      const btnResetForm = document.getElementById('btn-reset-form');
+      const clientSubmittedBanner = document.getElementById('client-submitted-banner');
+
+      const errorName = document.getElementById('error-name');
+      const errorEmail = document.getElementById('error-email');
+      const errorPhone = document.getElementById('error-phone');
+      const errorWorkType = document.getElementById('error-work-type');
+      const errorCustomWork = document.getElementById('error-custom-work');
+      const errorWorkScale = document.getElementById('error-work-scale');
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function clearErrors() {
+        [errorName, errorEmail, errorPhone, errorWorkType, errorCustomWork, errorWorkScale].forEach((el) => el.classList.add('hidden'));
+      }
+
+      function resetForm() {
+        leadForm.reset();
+        customWorkWrapper.classList.add('hidden');
+        clearErrors();
+      }
+
+      inputWorkType.addEventListener('change', () => {
+        if (inputWorkType.value === 'Other') {
+          customWorkWrapper.classList.remove('hidden');
+          inputCustomWork.focus();
+        } else {
+          customWorkWrapper.classList.add('hidden');
+          errorCustomWork.classList.add('hidden');
+        }
+      });
+
+      btnResetForm.addEventListener('click', resetForm);
+
+      leadForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearErrors();
+        let valid = true;
+
+        const nameVal = inputName.value.trim();
+        if (!nameVal) {
+          errorName.classList.remove('hidden');
+          valid = false;
+        }
+
+        const emailVal = inputEmail.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          errorEmail.classList.remove('hidden');
+          valid = false;
+        }
+
+        const phoneVal = inputPhone.value.trim();
+        if (phoneVal.replace(/\D/g, '').length < 7) {
+          errorPhone.classList.remove('hidden');
+          valid = false;
+        }
+
+        let workTypeVal = inputWorkType.value;
+        if (!workTypeVal) {
+          errorWorkType.classList.remove('hidden');
+          valid = false;
+        } else if (workTypeVal === 'Other') {
+          const customVal = inputCustomWork.value.trim();
+          if (!customVal) {
+            errorCustomWork.classList.remove('hidden');
+            valid = false;
+          } else {
+            workTypeVal = customVal;
+          }
+        }
+
+        const selectedScaleEl = leadForm.querySelector('input[name="workScale"]:checked');
+        const workScaleVal = selectedScaleEl ? selectedScaleEl.value : '';
+        if (!workScaleVal) {
+          errorWorkScale.classList.remove('hidden');
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        const notesVal = inputNotes.value.trim();
+        const newProfile = {
+          id: 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+          name: nameVal,
+          email: emailVal,
+          phone: phoneVal,
+          workType: workTypeVal,
+          workScale: workScaleVal,
+          notes: notesVal,
+          status: 'New',
+          contactAttempts: 0,
+          contactMade: false,
+          followUpDate: '',
+          followUpAction: '',
+          activityLog: [
+            { text: `Inquiry submitted (${workTypeVal}, ${workScaleVal})`, at: new Date().toISOString() }
+          ],
+          createdAt: new Date().toISOString()
+        };
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          const arr = Array.isArray(list) ? list : [];
+          arr.unshift(newProfile);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+        } catch (err) {}
+
+        resetForm();
+        clientSubmittedBanner.classList.remove('hidden');
+        refreshIcons();
+      });
+
+      refreshIcons();
+    })();
+  </script>
+</body>
+</html>

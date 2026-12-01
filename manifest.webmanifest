@@ -1,0 +1,9 @@
+{
+  "name": "KCG Inquiry — KCG Consulting",
+  "short_name": "KCG Inquiry",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5F4EF",
+  "theme_color": "#263A29",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
